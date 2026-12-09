@@ -1,69 +1,73 @@
 # Ultrasonic Multistatic Imaging with Undersampling
 
-MATLAB research implementation accompanying the publication:
+MATLAB research code accompanying the publication:
 
 **Ultrasonic Probing System with Multiple Transmitters and Multiple Receivers with Undersampling**
 
-[Read the published paper – PIER](https://www.jpier.org/issues/reader.html?pid=22082905)
+[Read the publication – PIER](https://www.jpier.org/issues/reader.html?pid=22082905)
 
-## 1. Overview
+## Repository contents
 
-This project provides MATLAB code for an experimental ultrasonic probing and imaging system operating in air. The system employs multiple transmitters and multiple receivers positioned in the same plane.
+This repository contains the original MATLAB script and a first refactoring
+of its planar array geometry and point-target simulation.
 
-The research investigates wideband ultrasonic probing in the frequency range of 38–43 kHz, with parallel acquisition of receiver signals using undersampling at 18 kHz.
+### Implemented modules
 
-The proposed system uses an optimized planar transmitter–receiver arrangement to reduce imaging artifacts and noise. Image formation is based on spatially matched filtering of the measured signals.
+- `src/geometry/generate_array_geometry.m` — generates 37 transmitter
+  positions, 61 receiver positions, and the original selection of 32 active
+  transmitters.
+- `src/simulation/simulate_point_target.m` — implements the point-scatterer
+  simulation and spatial matched-filtering sequence from `S_N_R1.m`.
+- `src/simulation/calculate_array_response.m` — implements the diagnostic
+  frequency-dependent array-response calculations.
+- `src/simulation/plot_point_target_result.m` — plots geometry, target mask,
+  and simulated image.
+- `examples/example_point_target_simulation.m` — runnable example.
+- `legacy/S_N_R1.m` — unchanged copy of the supplied original script.
 
-## 2. Main research features
+## Run the point-target example
 
-- Coplanar multistatic transmitter–receiver array configuration.
-- Wideband ultrasonic probing in air (38–43 kHz).
-- Undersampled parallel acquisition of receiver signals.
-- Forward modeling of transmitter–receiver propagation paths.
-- Processing of experimentally acquired ultrasonic measurements.
-- Spatially matched filtering and acoustic image reconstruction.
-- Experimental investigation of scattering objects, including objects hidden behind sound-permeable barriers.
+Open MATLAB at the repository root and run:
 
-## 3. MATLAB implementation
+```matlab
+run('examples/example_point_target_simulation.m')
+```
 
-The repository is organized into modules covering:
+The example uses 32 active transmitters and all 61 receiver positions,
+including the central receiver.
 
-1. Array geometry generation.
-2. Acoustic forward modeling.
-3. Experimental data preparation.
-4. Signal processing and spatially matched filtering.
-5. Image reconstruction and visualization.
+## Main simulation parameters
 
-## 4. Experimental configuration
+| Parameter | Value |
+|---|---:|
+| Transmitters used | 32 |
+| Receiver positions | 61 |
+| Frequency range | 38–43 kHz |
+| Frequency points | 16 |
+| Imaging grid | 256 × 256 |
+| Grid extent | 0.78 m × 0.78 m |
+| Sound velocity | 340 m/s |
+| Imaging-plane height | 0.3 m |
+| Point-target mask radius | 0.01 m |
 
-The supplied experimental processing scripts use:
+## Important reproducibility note
 
-- 37 physical transmitter positions, with 32 active channels in the supplied measurement dataset.
-- 60 selected receiver positions.
-- Ultrasonic probing frequencies from 38 kHz to 43 kHz.
-- Receiver sampling frequency of approximately 18.088 kHz in the supplied MATLAB processing script.
+The refactoring preserves the equations and processing order visible in the
+original point-target section, while adding explicit dimensions and bounds
+checks for spatial grid placement. Numerical equivalence has not yet been
+certified. Compare intermediate arrays and reconstructed images against the
+legacy script in MATLAB before treating this refactoring as a validated
+reproduction of the published results.
 
-The exact experimental parameters and channel mappings are documented in the corresponding configuration files.
+## Experimental data
 
-## 5. Research publication
+The experimental measurement file is not included. Do not redistribute
+original measurements without confirming the relevant permissions. See
+`data/README.md`.
 
-**Ultrasonic Probing System with Multiple Transmitters and Multiple Receivers with Undersampling**
+## Research publication
 
-Published in *Progress In Electromagnetics Research*.
+**Ultrasonic Probing System with Multiple Transmitters and Multiple Receivers
+with Undersampling**, *Progress In Electromagnetics Research*.
 
 [Publication page](https://www.jpier.org/issues/reader.html?pid=22082905)
-
-This repository is intended to support research reproducibility and further development of planar multistatic ultrasonic imaging systems.
-
-## 6. Data availability
-
-Experimental measurement files are not included by default. Their availability will depend on permission to redistribute the original research data. Synthetic examples and instructions for processing locally stored measurements will be provided where possible.
-
-## 7. Software
-
-- MATLAB
-- Signal processing and numerical computation
-
-## 8. License and citation
-
-Please consult the repository license and publication citation before using or redistributing this implementation.
